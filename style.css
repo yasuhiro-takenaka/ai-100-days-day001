@@ -127,3 +127,48 @@ kbd{
   .main{ grid-template-columns: 1fr; }
   .game{ justify-content:flex-start; }
 }
+
+
+/* Canvas responsive */
+#game{
+    width: 100%;
+    max-width: 340px;      /* PC時の見た目を維持 */
+    height: auto;          /* アスペクト維持（JS側で内部サイズは固定） */
+    touch-action: none;    /* スワイプ時の画面スクロール抑制（後述） */
+  }
+  
+  /* モバイル操作パネル（PCは非表示） */
+  .controls{
+    display:none;
+    gap:10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .ctrl{
+    background: rgba(18,26,42,.85);
+    border:1px solid var(--line);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 14px;
+    min-width: 56px;
+    font-size: 16px;
+  }
+  .ctrl:active{ transform: translateY(1px); }
+  
+  .ctrl.wide{
+    min-width: 120px;
+    font-weight: 700;
+  }
+  
+  /* スマホ時：縦並びにして操作パネルを出す */
+  @media (max-width: 860px){
+    .controls{ display:flex; }
+  
+    .game{ justify-content:center; }
+  
+    /* パネル(スコア/説明)が長いので余白調整 */
+    .panel{ gap: 10px; }
+  }
+  

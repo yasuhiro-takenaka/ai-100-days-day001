@@ -460,3 +460,90 @@
   drawBoard();
   drawNext();
 })();
+
+
+// ===== Mobile Buttons =====
+function act(action){
+    if (action === "pause") { togglePause(); return; }
+  
+    // ゲーム開始系（スマホだとEnterが無いので）
+    if (!running && !gameOver) start();
+    if (gameOver && action !== "pause") { reset(); start(); }
+  
+    if (!running || paused || gameOver) return;
+  
+    if (action === "left") {
+      if (!collides(current, -1, 0)) current.x -= 1;
+    } else if (action === "right") {
+      if (!collides(current, 1, 0)) current.x += 1;
+    } else if (action === "down") {
+      if (!collides(current, 0, 1)) {
+        current.y += 1;
+        score += 1;
+        syncUI();
+      }
+    } else if (action === "rotate") {
+      // キーボードのArrowUpと同じ処理にしたいので、ここは「疑似キー」で呼ぶのが簡単
+      // 既存の回転処理が onKeyDown の ArrowUp にある前提
+      onKeyDown({ key: "ArrowUp", preventDefault: ()=>{} });
+    } else if (action === "drop") {
+      hardDrop();
+    }
+  }
+  
+  document.querySelectorAll(".ctrl").forEach(btn => {
+    const action = btn.dataset.act;
+  
+    // クリックよりタッチ優先（iOSの遅延回避）
+    btn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      act(action);
+    });
+  });
+
+  
+  // ===== Swipe on canvas (optional) =====
+let touchStartX = null;
+let touchStartY = null;
+let lastMoveTs = 0;
+
+canvas.addEventListener("pointerdown", (e) => {
+  // タッチ開始
+  touchStartX = e.clientX;
+  touchStartY = e.clientY;
+});
+
+canvas.addEventListener("pointermove", (e) => {
+  if (touchStartX == null || touchStartY == null) return;
+
+  const dx = e.clientX - touchStartX;
+  const dy = e.clientY - touchStartY;
+
+  // 連続移動の暴発防止（ミリ秒制限）
+  const now = performance.now();
+  if (now - lastMoveTs < 60) return;
+
+  // 横スワイプ：左右移動
+  if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) {
+    act(dx > 0 ? "right" : "left");
+    touchStartX = e.clientX;
+    touchStartY = e.clientY;
+    lastMoveTs = now;
+  }
+
+  // 下スワイプ：ソフトドロップ
+  if (Math.abs(dy) > 24 && Math.abs(dy) > Math.abs(dx) && dy > 0) {
+    act("down");
+    touchStartX = e.clientX;
+    touchStartY = e.clientY;
+    lastMoveTs = now;
+  }
+});
+
+canvas.addEventListener("pointerup", () => {
+  touchStartX = null;
+  touchStartY = null;
+});
+
+// タップ：回転（ちょい便利）
+canvas.addEventListener("click", () => act("rotate"));
