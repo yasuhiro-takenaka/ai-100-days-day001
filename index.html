@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tetris-like</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Tetris-like</h1>
+      <div class="status">
+        <button id="btnStart">Start</button>
+        <button id="btnPause">Pause</button>
+        <button id="btnReset">Reset</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="game">
+        <canvas id="game" width="300" height="600" aria-label="game board"></canvas>
+      </section>
+
+      <aside class="panel">
+        <div class="card">
+          <h2>Score</h2>
+          <div class="big" id="score">0</div>
+          <div class="row">
+            <span>Lines</span><span id="lines">0</span>
+          </div>
+          <div class="row">
+            <span>Level</span><span id="level">1</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>NEXT</h2>
+          <canvas id="next" width="120" height="120"></canvas>
+        </div>
+
+        <div class="card">
+          <h2>操作方法</h2>
+          <ul class="help">
+            <li><kbd>←</kbd> <kbd>→</kbd>：左右移動</li>
+            <li><kbd>↓</kbd>：ソフトドロップ</li>
+            <li><kbd>↑</kbd>：回転（時計回り）</li>
+            <li><kbd>Space</kbd>：ハードドロップ</li>
+            <li><kbd>P</kbd>：一時停止</li>
+          </ul>
+          <p class="note">
+            目標：ブロックを横一列に揃えて消そう。最上部を超えるとゲームオーバー。
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <small>HTML/CSS/JS only</small>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
